@@ -4,7 +4,8 @@ const routes = express.Router()
 const jwt=require('jsonwebtoken')
 const verifyToken=require('../middleware/verifyToken')
 const sendEmail=require('../utils/Email');
-
+let UserName=localStorage.getItem("name");
+let UserEmail=localStorage.getItem("email")
 //for user registration
 routes.post('/register', async (req, res) => {
     try {
@@ -54,14 +55,14 @@ routes.post('/register', async (req, res) => {
         <tr>
           <td style="padding:30px; color:#333;">
             
-            <h3 style="margin-top:0;">Hello {{name}},</h3>
+            <h3 style="margin-top:0;">Hello ${UserName},</h3>
             
             <p>Thank you for registering on <strong>e-Studu-Zone</strong>. Your account has been successfully created.</p>
             
             <p><strong>Your Details:</strong></p>
             <ul>
-              <li><strong>Username:</strong> {{username}}</li>
-              <li><strong>Email:</strong> {{email}}</li>
+              <li><strong>Username:</strong> ${UserName}</li>
+              <li><strong>Email:</strong> ${UserEmail}</li>
             </ul>
             
             <p>You can now log in using the button below:</p>
@@ -70,7 +71,7 @@ routes.post('/register', async (req, res) => {
             <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin:20px 0;">
               <tr>
                 <td align="center" bgcolor="#4a90e2" style="border-radius:5px;">
-                  <a href="{{login_url}}" target="_blank" 
+                  <a href="https://e-study-zone-lk1c.vercel.app/" target="_blank" 
                      style="display:inline-block; padding:12px 25px; font-size:16px; color:#ffffff; text-decoration:none;">
                      Login to Your Account
                   </a>
@@ -90,7 +91,7 @@ routes.post('/register', async (req, res) => {
         <!-- Footer -->
         <tr>
           <td style="background:#f0f0f0; padding:15px; text-align:center; font-size:12px; color:#777;">
-            © {{year}} e-Studu-Zone. All rights reserved.<br>
+            © 2026 e-Studu-Zone. All rights reserved.<br>
             <a href="{{website_url}}" style="color:#4a90e2; text-decoration:none;">Visit Website</a>
           </td>
         </tr>
