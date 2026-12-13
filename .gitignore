@@ -1,0 +1,13 @@
+# Environment variables
+.env
+*.env
+server/.env
+client/.env
+
+# Dependencies
+node_modules/
+
+# IDE & OS files
+.idea/
+.DS_Store
+*.log
